@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jakarta — Kota Energi & Budaya</title>
+
+  <!-- ===== CSS Internal Modern ===== -->
+  <style>
+    /* GLOBAL */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #eef2f7;
+      color: #2b2b2b;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(90deg, #005bb5, #0099ff);
+      color: white;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+    header p {
+      margin: 6px 0;
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    /* NAVIGATION */
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      font-size: 16px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease, transform 0.2s ease;
+    }
+    nav a:hover {
+      color: #ffeb3b;
+      transform: scale(1.1);
+    }
+
+    /* MAIN */
+    main {
+      padding: 30px 20px;
+    }
+    section {
+      margin-bottom: 50px;
+    }
+    h2 {
+      font-size: 28px;
+      color: #007acc;
+      padding-bottom: 8px;
+      border-bottom: 4px solid #007acc;
+      margin-bottom: 18px;
+    }
+
+    /* CARD EFFECT */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* FORM */
+    form label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+      color: #005bb5;
+    }
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 2px solid #007acc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.3s ease;
+    }
+    form input:focus, form select:focus, form textarea:focus {
+      border-color: #ff9900;
+      outline: none;
+    }
+    input[type="submit"], input[type="reset"] {
+      background: #007acc;
+      color: white;
+      padding: 12px 26px;
+      font-size: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    input[type="reset"] {
+      background: #777;
+      margin-left: 10px;
+    }
+    input[type="submit"]:hover,
+    input[type="reset"]:hover {
+      background: #005bb5;
+      transform: scale(1.05);
+    }
+
+    /* IMAGES */
+    img {
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    /* GALERI GRID */
+    #galeri {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+    #galeri img {
+      width: calc(50% - 20px);
+      max-width: 300px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #003366;
+      color: #ddd;
+      padding: 18px;
+      text-align: center;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <h1>Jakarta</h1>
+  <p>Kota Energi & Budaya</p>
+  <nav>
+    <a href="#hero">Beranda</a>
+    <a href="#formulir">Formulir</a>
+    <a href="#kuliner">Kuliner</a>
+    <a href="#galeri">Galeri</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="card">
+    <h2>Jakarta — Dinamis & Multikultural</h2>
+    <p>Panduan singkat menampilkan kota, kuliner, event, dan tips praktis untuk mengeksplorasi ibu kota Indonesia.</p>
+    <img src="j1.jpg" alt="Pemandangan Jakarta">
+  </section>
+
+  <!-- FORMULIR SECTION -->
+  <section id="formulir" class="card">
+    <div id="waktuDisplay" style="font-size:18px; font-weight:bold; margin-bottom:10px;"></div>
+    <div id="greetingMessage" style="font-size:22px; margin-bottom:15px; color:#0066cc;"></div>
+
+    <h2>Formulir Kontak</h2>
+    <form action="#" method="POST">
+      <label for="nama">Nama Lengkap</label>
+      <input type="text" id="nama" name="nama" placeholder="Masukkan Nama Lengkap" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Masukkan Email" required>
+
+      <label for="telepon">Telepon</label>
+      <input type="tel" id="telepon" name="telepon" placeholder="Masukkan Nomor Telepon">
+
+      <label for="alamat">Alamat</label>
+      <textarea id="alamat" name="alamat" rows="3" placeholder="Masukkan Alamat"></textarea>
+
+      <label for="kota">Provinsi / Kota</label>
+      <select id="kota" name="kota" required>
+        <option value="">--Pilih Kota--</option>
+        <option value="jakarta">Jakarta</option>
+        <option value="bogor">Bogor</option>
+        <option value="depok">Depok</option>
+        <option value="bekasi">Bekasi</option>
+      </select>
+
+      <label>Jenis Kelamin</label>
+      <input type="radio" id="lk" name="jk" value="laki-laki">
+      <label for="lk" style="display: inline;">Laki-laki</label>
+      <input type="radio" id="pr" name="jk" value="perempuan">
+      <label for="pr" style="display: inline;">Perempuan</label>
+
+      <label for="tgl">Tanggal Lahir</label>
+      <input type="date" id="tgl" name="tgl">
+
+      <label for="jurusan">Jurusan</label>
+      <select id="jurusan" name="jurusan">
+        <option value="sistem informasi">Sistem Informasi</option>
+        <option value="biologi">Biologi</option>
+        <option value="hukum">Hukum</option>
+        <option value="teknik">Teknik</option>
+        <option value="sastra">Sastra</option>
+      </select>
+
+      <label for="file">Upload Dokumen</label>
+      <input type="file" id="file" name="file">
+
+      <input type="submit" value="Simpan Data">
+      <input type="reset" value="Kosongkan">
+    </form>
+  </section>
+
+  <!-- KULINER SECTION -->
+  <section id="kuliner" class="card">
+    <h2>Kuliner Khas Jakarta</h2>
+    <table>
+      <tr>
+        <td><img src="soto.jpg" alt="Soto Betawi"></td>
+        <td>
+          <h3>Soto Betawi</h3>
+          <p>Soto khas Jakarta dengan kuah santan gurih dan daging empuk.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><img src="kerak.jpg" alt="Kerak Telor"></td>
+        <td>
+          <h3>Kerak Telor</h3>
+          <p>Makanan tradisional Betawi yang gurih dan bernuansa rempah.</p>
+        </td>
+      </tr>
+      <tr>
+        <td><img src="nasi.jpg" alt="Nasi Uduk"></td>
+        <td>
+          <h3>Nasi Uduk</h3>
+          <p>Nasi santan dengan lauk pelengkap yang nikmat.</p>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- GALERI SECTION -->
+  <section id="galeri">
+    <h2>Galeri</h2>
+    <img src="wisata1.jpg" alt="Kota Tua">
+    <img src="wisata3.jpg" alt="Pemandangan Jakarta">
+    <img src="wisata4.jpg" alt="Monas">
+    <img src="wisata5.jpg" alt="Ancol">
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 — Fazdly Syahrudin (251011700060)
+</footer>
+
+<!-- ===== JavaScript Waktu ===== -->
+<script>
+  function updateWaktu() {
+    const sekarang = new Date();
+    const jam = sekarang.getHours();
+    const menit = sekarang.getMinutes();
+    const detik = sekarang.getSeconds();
+    document.getElementById("waktuDisplay").innerText =
+      `Waktu sekarang: ${String(jam).padStart(2,'0')}:${String(menit).padStart(2,'0')}:${String(detik).padStart(2,'0')}`;
+
+    let greeting;
+    if (jam < 12) greeting = "Selamat Pagi ";
+    else if (jam < 15) greeting = "Selamat Siang ";
+    else if (jam < 18) greeting = "Selamat Sore ";
+    else greeting = "Selamat Malam ";
+
+    document.getElementById("greetingMessage").innerText = greeting;
+  }
+
+  updateWaktu();
+  setInterval(updateWaktu, 1000);
+</script>
+
+</body>
+</html>
